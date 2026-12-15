@@ -6,8 +6,6 @@ import Nav from '@/components/Nav'
 import Providers from '@/components/Providers'
 import './globals.css'
 
-export const dynamic = 'force-dynamic'
-
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'),
   title: { default: 'Zentrea Lab — Data, made beautifully useful', template: '%s · Zentrea Lab' },

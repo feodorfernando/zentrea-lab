@@ -50,7 +50,21 @@ src/
   app/(frontend)/globals.css   colours for light and dark themes (edit --brand / --brand-2)
 ```
 
-## Deploy (recommended: Vercel, with the domain at GoDaddy)
+## Static version on GitHub Pages (current)
+
+Every push to `main` builds a static version of the site and publishes it to GitHub Pages
+(see `.github/workflows/pages.yml`). Static mode has no admin panel or database. Content comes from
+**`src/content/demo.ts`**: edit that file and push, and the site updates in about 2 minutes.
+
+- Build it yourself: `npm run build:static`. The output goes to `./out`.
+- Contact form: by default it opens the visitor's email app. To receive messages instead, create a free form at
+  [formspree.io](https://formspree.io) and add its URL as a repository variable named `FORM_ENDPOINT`
+  (Settings → Secrets and variables → Actions → Variables).
+- Custom domain: in Settings → Pages, set your domain, and change `BASE_PATH` in the workflow to `''`.
+
+When you're ready for the admin panel, deploy the full version to Vercel as described below.
+
+## Full version with admin (recommended: Vercel, with the domain at GoDaddy)
 
 1. Push this folder to a GitHub repository.
 2. **Database:** create a free Postgres database at [neon.tech](https://neon.tech) and copy its connection string.

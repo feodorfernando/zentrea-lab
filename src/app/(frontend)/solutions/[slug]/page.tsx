@@ -8,7 +8,9 @@ import Reveal from '@/components/Reveal'
 import RichText from '@/components/RichText'
 import Visual from '@/components/Visual'
 import WordReveal from '@/components/WordReveal'
-import { getSolution, getSolutions } from '@/lib/cms'
+import { getSolution, getSolutions, solutionParams } from '@/lib/cms'
+
+export const generateStaticParams = solutionParams
 
 type Props = { params: Promise<{ slug: string }> }
 

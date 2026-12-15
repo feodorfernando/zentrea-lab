@@ -1,7 +1,8 @@
 import ContactForm from '@/components/ContactForm'
 import PageHeader from '@/components/PageHeader'
 import Reveal from '@/components/Reveal'
-import { getSettings, getSolutions } from '@/lib/cms'
+import StaticContactForm from '@/components/StaticContactForm'
+import { getSettings, getSolutions, isStatic } from '@/lib/cms'
 
 export const metadata = { title: 'Contact' }
 
@@ -19,7 +20,11 @@ export default async function ContactPage() {
           {settings.address && <div><p className="eyebrow mb-1">Office</p><p className="whitespace-pre-line text-xl font-medium">{settings.address}</p></div>}
         </Reveal>
         <Reveal delay={0.1}>
-          <ContactForm interests={solutions.map((s) => s.title)} />
+          {isStatic ? (
+            <StaticContactForm interests={solutions.map((s) => s.title)} email={settings.email || 'hello@zentrealab.com'} />
+          ) : (
+            <ContactForm interests={solutions.map((s) => s.title)} />
+          )}
         </Reveal>
       </section>
     </>
