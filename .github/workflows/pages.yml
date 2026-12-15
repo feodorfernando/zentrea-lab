@@ -28,8 +28,10 @@ jobs:
       - name: Build static site
         run: npm run build:static
         env:
-          # Served at https://<user>.github.io/<repo>/. Set to '' if you use a custom domain.
-          BASE_PATH: /${{ github.event.repository.name }}
+          # Without a custom domain the site lives at https://<user>.github.io/<repo>/, so pages need the /<repo> prefix.
+          # With one (repository variable CUSTOM_DOMAIN, e.g. www.zentrealab.com) it lives at the root.
+          BASE_PATH: ${{ vars.CUSTOM_DOMAIN == '' && format('/{0}', github.event.repository.name) || '' }}
+          NEXT_PUBLIC_SERVER_URL: ${{ vars.CUSTOM_DOMAIN != '' && format('https://{0}', vars.CUSTOM_DOMAIN) || '' }}
           PAYLOAD_SECRET: static-build-placeholder
           # Optional: a Formspree (or similar) URL so the contact form sends messages
           NEXT_PUBLIC_FORM_ENDPOINT: ${{ vars.FORM_ENDPOINT }}

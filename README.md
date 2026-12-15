@@ -60,7 +60,7 @@ Every push to `main` builds a static version of the site and publishes it to Git
 - Contact form: by default it opens the visitor's email app. To receive messages instead, create a free form at
   [formspree.io](https://formspree.io) and add its URL as a repository variable named `FORM_ENDPOINT`
   (Settings → Secrets and variables → Actions → Variables).
-- Custom domain: in Settings → Pages, set your domain, and change `BASE_PATH` in the workflow to `''`.
+- Custom domain: add a repository variable `CUSTOM_DOMAIN` (e.g. `www.zentrealab.com`), set the same domain in Settings → Pages, and point the DNS at GitHub (see below).
 
 When you're ready for the admin panel, deploy the full version to Vercel as described below.
 
