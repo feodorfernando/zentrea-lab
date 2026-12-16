@@ -25,7 +25,7 @@ export function StorySections({ doc }: { doc: Doc }) {
     <>
       {(challenge?.intro || challenge?.points?.length) && (
         <section id="challenge" className="container-x scroll-mt-28 py-24 sm:py-36">
-          <Reveal><p className="eyebrow mb-6 flex items-center gap-2"><span className="size-1.5 rounded-full bg-gold" />The Challenge</p></Reveal>
+          <Reveal><p className="eyebrow mb-6 flex items-center gap-2"><span className="size-1.5 rounded-full bg-brand" />The Challenge</p></Reveal>
           {challenge.intro && <div className="max-w-5xl"><TextFill text={challenge.intro} /></div>}
           {challenge.points?.length ? (
             <div className="mt-16 grid gap-4 md:grid-cols-3">
@@ -34,7 +34,7 @@ export function StorySections({ doc }: { doc: Doc }) {
                   <span className="mb-10 block font-mono text-sm text-muted">0{i + 1}</span>
                   <h3 className="text-xl font-semibold tracking-tight">{p.title}</h3>
                   {p.description && <p className="mt-2 text-[15px] leading-relaxed text-muted">{p.description}</p>}
-                  <span className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-gold/80 to-transparent" />
+                  <span className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-brand to-transparent" />
                 </Reveal>
               ))}
             </div>
@@ -65,24 +65,24 @@ export function StorySections({ doc }: { doc: Doc }) {
 
       {benefits?.length ? (
         <section id="benefits" className="container-x scroll-mt-28 pb-24 sm:pb-36">
-          <div className="noise relative overflow-hidden rounded-[36px] bg-[#0a1838] px-6 py-16 text-white sm:px-14 sm:py-24 dark:bg-card">
+          <div className="noise relative overflow-hidden rounded-[36px] bg-gradient-to-br from-brand-deep via-brand to-[#2f8cf0] px-6 py-16 text-white sm:px-14 sm:py-24">
             <div
               className="absolute -top-1/3 -right-1/4 h-[120%] w-[70%] rounded-full opacity-40 blur-3xl"
-              style={{ background: 'radial-gradient(closest-side, var(--brand), transparent), radial-gradient(closest-side at 30% 70%, var(--brand-2), transparent)' }}
+              style={{ background: 'radial-gradient(closest-side, rgb(255 255 255 / 0.3), transparent), radial-gradient(closest-side at 30% 70%, var(--brand-2), transparent)' }}
             />
             <div className="relative">
-              <Reveal><p className="mb-4 flex items-center gap-2 text-sm font-medium text-white/60"><span className="size-1.5 rounded-full bg-brand-2" />The Benefits</p></Reveal>
+              <Reveal><p className="mb-4 flex items-center gap-2 text-sm font-medium text-white/75"><span className="size-1.5 rounded-full bg-white" />The Benefits</p></Reveal>
               <WordReveal as="h2" text="What changes for *you.*" className="h2 mb-14" />
               <div className={`grid gap-10 sm:grid-cols-2 ${benefits.length >= 3 ? 'lg:grid-cols-3' : ''}`}>
                 {benefits.map((b, i) => (
-                  <Reveal key={b.id ?? i} delay={i * 0.1} className="border-t border-white/15 pt-6">
+                  <Reveal key={b.id ?? i} delay={i * 0.1} className="border-t border-white/25 pt-6">
                     {b.value && (
-                      <p className="mb-3 bg-gradient-to-r from-white to-[#8fe9f2] bg-clip-text text-[clamp(3rem,6vw,4.75rem)] leading-none font-semibold tracking-[-0.045em] text-transparent">
+                      <p className="mb-3 bg-gradient-to-r from-white to-[#cfe6ff] bg-clip-text text-[clamp(3rem,6vw,4.75rem)] leading-none font-semibold tracking-[-0.045em] text-transparent">
                         <Stat value={b.value} />
                       </p>
                     )}
                     <h3 className="text-lg font-semibold">{b.title}</h3>
-                    {b.description && <p className="mt-1 text-[15px] leading-relaxed text-white/65">{b.description}</p>}
+                    {b.description && <p className="mt-1 text-[15px] leading-relaxed text-white/80">{b.description}</p>}
                   </Reveal>
                 ))}
               </div>

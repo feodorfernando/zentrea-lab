@@ -40,7 +40,7 @@ export default function ScrollStory() {
           if (i === 0) return
           tl.to(items[i - 1], { autoAlpha: 0, y: -40, duration: 0.25 }, i - 0.5)
           tl.to(el, { autoAlpha: 1, y: 0, duration: 0.3 }, i - 0.22)
-          tl.to(dots[i], { backgroundColor: 'var(--fg)', duration: 0.2 }, i - 0.3)
+          tl.to(dots[i], { backgroundColor: 'var(--brand)', duration: 0.2 }, i - 0.3)
         })
       }, root)
       return () => ctx.revert()
@@ -66,11 +66,11 @@ export default function ScrollStory() {
           <div className="mt-6 hidden items-center gap-4 md:flex">
             <div className="flex gap-2">
               {steps.map((s, i) => (
-                <span key={s.k} data-dot className={`size-2 rounded-full ${i === 0 ? 'bg-fg' : 'bg-line'}`} />
+                <span key={s.k} data-dot className={`size-2 rounded-full ${i === 0 ? 'bg-brand' : 'bg-line'}`} />
               ))}
             </div>
             <div className="h-px flex-1 bg-line">
-              <div data-progress className="h-px origin-left scale-x-0 bg-fg" />
+              <div data-progress className="h-px origin-left scale-x-0 bg-brand" />
             </div>
           </div>
         </div>
@@ -83,7 +83,7 @@ export default function ScrollStory() {
                 style={{ inset: `${r * 15}%`, borderStyle: r === 1 ? 'dashed' : 'solid' }}
               />
             ))}
-            <div className="absolute inset-[7%] rounded-full border-2 border-transparent border-t-gold/70 border-r-gold/30" />
+            <div className="absolute inset-[7%] rounded-full border-2 border-transparent border-t-brand/70 border-r-brand-2/40" />
             {Array.from({ length: 10 }).map((_, i) => (
               <span
                 key={i}

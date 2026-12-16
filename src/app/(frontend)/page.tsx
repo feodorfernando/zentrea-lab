@@ -50,8 +50,8 @@ export default async function Home() {
           <Reveal>
             <p className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-card/60 px-4 py-1.5 text-[13px] text-muted backdrop-blur">
               <span className="relative flex size-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-60" />
-                <span className="relative inline-flex size-2 rounded-full bg-gold" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-50" />
+                <span className="relative inline-flex size-2 rounded-full bg-brand" />
               </span>
               {settings.heroEyebrow}
             </p>
@@ -70,7 +70,7 @@ export default async function Home() {
         <div className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[11px] tracking-[0.2em] text-muted uppercase sm:flex">
           Scroll
           <span className="h-10 w-px overflow-hidden bg-line">
-            <span className="block h-1/2 w-full bg-fg motion-safe:animate-bounce" />
+            <span className="block h-1/2 w-full bg-brand motion-safe:animate-bounce" />
           </span>
         </div>
       </section>

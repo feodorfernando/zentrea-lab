@@ -2,11 +2,12 @@ import Image from 'next/image'
 import type { Media } from '@/payload-types'
 
 const accents: Record<string, [string, string]> = {
-  blue: ['#3b5bfd', '#7cc4ff'],
-  violet: ['#7c3aed', '#f0abfc'],
-  teal: ['#00b3a4', '#a7f3d0'],
-  amber: ['#f59e0b', '#fde68a'],
-  rose: ['#e11d48', '#fda4af'],
+  // Blue-and-white palette. (Option values are kept for compatibility; see accentField labels.)
+  blue: ['#1561d6', '#7cc4ff'],
+  violet: ['#3d4fd8', '#a9b8ff'],
+  teal: ['#0c8fd6', '#9fe0ff'],
+  amber: ['#2f8cf0', '#cfe6ff'],
+  rose: ['#0b3f9e', '#6fa8ff'],
 }
 
 function hash(s: string) {

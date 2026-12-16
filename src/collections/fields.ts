@@ -46,11 +46,12 @@ export const accentField: Field = {
   defaultValue: 'blue',
   admin: { position: 'sidebar', description: 'Colour used for the gradient when no image is set.' },
   options: [
+    // Stored values kept from the first version; all render as shades of blue.
     { label: 'Blue', value: 'blue' },
-    { label: 'Violet', value: 'violet' },
-    { label: 'Teal', value: 'teal' },
-    { label: 'Amber', value: 'amber' },
-    { label: 'Rose', value: 'rose' },
+    { label: 'Indigo blue', value: 'violet' },
+    { label: 'Ocean blue', value: 'teal' },
+    { label: 'Sky blue', value: 'amber' },
+    { label: 'Navy blue', value: 'rose' },
   ],
 }
 

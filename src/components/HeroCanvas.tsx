@@ -25,7 +25,7 @@ export default function HeroCanvas() {
       colors = {
         a: s.getPropertyValue('--brand').trim() || '#3b5bfd',
         b: s.getPropertyValue('--brand-2').trim() || '#00b3a4',
-        line: dark ? 'rgba(255,255,255,' : 'rgba(10,10,30,',
+        line: dark ? 'rgba(170,205,255,' : 'rgba(21,97,214,',
       }
     }
 
