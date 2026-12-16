@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
     basePath,
     assetPrefix: basePath || undefined,
   }),
-  env: { STATIC_SITE: isStatic ? '1' : '' },
+  env: { STATIC_SITE: isStatic ? '1' : '', NEXT_PUBLIC_BASE_PATH: isStatic ? basePath : '' },
   images: {
     unoptimized: isStatic,
     localPatterns: [{ pathname: '/api/media/file/**' }],

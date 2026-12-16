@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import { accentField, featuredField, featuresField, orderField, seoField, slugField } from './fields'
+import { storyFields, accentField, featuredField, featuresField, orderField, seoField, slugField } from './fields'
 
 export const Solutions: CollectionConfig = {
   slug: 'solutions',
@@ -16,7 +16,8 @@ export const Solutions: CollectionConfig = {
     { name: 'tagline', type: 'text', admin: { description: 'One short line, e.g. "Pipelines that never sleep."' } },
     { name: 'summary', type: 'textarea', required: true },
     { name: 'image', type: 'upload', relationTo: 'media' },
-    featuresField,
+    storyFields,
+    { ...featuresField, label: 'Key capabilities' } as typeof featuresField,
     { name: 'content', type: 'richText', label: 'Detail page content' },
     slugField(),
     orderField,

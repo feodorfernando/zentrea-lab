@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import { accentField, featuredField, featuresField, orderField, seoField, slugField } from './fields'
+import { storyFields, accentField, featuredField, featuresField, orderField, seoField, slugField } from './fields'
 
 export const Products: CollectionConfig = {
   slug: 'products',
@@ -24,7 +24,8 @@ export const Products: CollectionConfig = {
       hasMany: true,
       admin: { description: 'Extra screenshots for the detail page.' },
     },
-    featuresField,
+    storyFields,
+    { ...featuresField, label: 'Key capabilities' } as typeof featuresField,
     {
       type: 'row',
       fields: [

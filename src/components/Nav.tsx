@@ -37,8 +37,8 @@ export default function Nav() {
       }`}
     >
       <nav className="container-x flex h-14 items-center justify-between">
-        <Link href="/" aria-label="Zentrea Lab home" className="text-[17px]">
-          <Logo />
+        <Link href="/" aria-label="Zenovant Technologies home">
+          <Logo className="h-8 sm:h-10" />
         </Link>
 
         <ul className="hidden items-center gap-1 md:flex">

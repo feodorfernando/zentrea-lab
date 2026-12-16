@@ -25,7 +25,7 @@ export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',
   admin: {
     user: Users.slug,
-    meta: { titleSuffix: ' · Zentrea Lab Admin' },
+    meta: { titleSuffix: ' · Zenovant Admin' },
     avatar: 'default',
     components: {
       graphics: {

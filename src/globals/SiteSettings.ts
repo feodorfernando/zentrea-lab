@@ -18,7 +18,7 @@ export const SiteSettings: GlobalConfig = {
               name: 'heroSubtitle',
               type: 'textarea',
               defaultValue:
-                'Zentrea Lab builds the platforms, pipelines and intelligence that turn scattered data into decisions — at any scale.',
+                'Zenovant Technologies builds the platforms, pipelines and intelligence that turn scattered data into decisions — at any scale.',
             },
           ],
         },
@@ -40,7 +40,7 @@ export const SiteSettings: GlobalConfig = {
         {
           label: 'Contact',
           fields: [
-            { name: 'email', type: 'email', defaultValue: 'hello@zentrealab.com' },
+            { name: 'email', type: 'email', defaultValue: 'hello@zenovant.com' },
             { name: 'phone', type: 'text' },
             { name: 'address', type: 'textarea' },
             {

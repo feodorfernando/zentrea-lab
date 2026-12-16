@@ -8,16 +8,16 @@ import './globals.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'),
-  title: { default: 'Zentrea Lab — Data, made beautifully useful', template: '%s · Zentrea Lab' },
+  title: { default: 'Zenovant Technologies — Data, made beautifully useful', template: '%s · Zenovant Technologies' },
   description:
-    'Zentrea Lab builds data platforms, pipelines, analytics and AI that turn scattered data into decisions.',
-  openGraph: { siteName: 'Zentrea Lab', type: 'website' },
+    'Zenovant Technologies builds data platforms, pipelines, analytics and AI that turn scattered data into decisions.',
+  openGraph: { siteName: 'Zenovant Technologies', type: 'website' },
 }
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fbfbfd' },
-    { media: '(prefers-color-scheme: dark)', color: '#000000' },
+    { media: '(prefers-color-scheme: light)', color: '#fbfcfe' },
+    { media: '(prefers-color-scheme: dark)', color: '#02050c' },
   ],
 }
 

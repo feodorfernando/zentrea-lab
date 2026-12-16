@@ -140,6 +140,40 @@ export interface Solution {
   tagline?: string | null;
   summary: string;
   image?: (number | null) | Media;
+  challenge?: {
+    /**
+     * One or two sentences. Shown large, lighting up as visitors scroll.
+     */
+    intro?: string | null;
+    points?:
+      | {
+          title: string;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  approach?: {
+    intro?: string | null;
+    steps?:
+      | {
+          title: string;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  benefits?:
+    | {
+        /**
+         * Optional headline number, e.g. "60%", "3x", "24/7". Numbers count up on screen.
+         */
+        value?: string | null;
+        title: string;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   features?:
     | {
         title: string;
@@ -244,6 +278,40 @@ export interface Product {
    * Extra screenshots for the detail page.
    */
   gallery?: (number | Media)[] | null;
+  challenge?: {
+    /**
+     * One or two sentences. Shown large, lighting up as visitors scroll.
+     */
+    intro?: string | null;
+    points?:
+      | {
+          title: string;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  approach?: {
+    intro?: string | null;
+    steps?:
+      | {
+          title: string;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  benefits?:
+    | {
+        /**
+         * Optional headline number, e.g. "60%", "3x", "24/7". Numbers count up on screen.
+         */
+        value?: string | null;
+        title: string;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   features?:
     | {
         title: string;
@@ -430,6 +498,38 @@ export interface SolutionsSelect<T extends boolean = true> {
   tagline?: T;
   summary?: T;
   image?: T;
+  challenge?:
+    | T
+    | {
+        intro?: T;
+        points?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  approach?:
+    | T
+    | {
+        intro?: T;
+        steps?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  benefits?:
+    | T
+    | {
+        value?: T;
+        title?: T;
+        description?: T;
+        id?: T;
+      };
   features?:
     | T
     | {
@@ -463,6 +563,38 @@ export interface ProductsSelect<T extends boolean = true> {
   summary?: T;
   image?: T;
   gallery?: T;
+  challenge?:
+    | T
+    | {
+        intro?: T;
+        points?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  approach?:
+    | T
+    | {
+        intro?: T;
+        steps?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  benefits?:
+    | T
+    | {
+        value?: T;
+        title?: T;
+        description?: T;
+        id?: T;
+      };
   features?:
     | T
     | {

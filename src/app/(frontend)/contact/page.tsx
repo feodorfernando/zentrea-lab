@@ -21,7 +21,7 @@ export default async function ContactPage() {
         </Reveal>
         <Reveal delay={0.1}>
           {isStatic ? (
-            <StaticContactForm interests={solutions.map((s) => s.title)} email={settings.email || 'hello@zentrealab.com'} />
+            <StaticContactForm interests={solutions.map((s) => s.title)} email={settings.email || 'hello@zenovant.com'} />
           ) : (
             <ContactForm interests={solutions.map((s) => s.title)} />
           )}

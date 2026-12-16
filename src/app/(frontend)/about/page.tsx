@@ -15,7 +15,7 @@ const values = [
 export default function AboutPage() {
   return (
     <>
-      <PageHeader eyebrow="About Zentrea Lab" title="A small lab with a *big* obsession: useful data." />
+      <PageHeader eyebrow="About Zenovant Technologies" title="Technology with a *big* obsession: useful data." />
       <section className="container-x py-16 sm:py-28">
         <TextFill text="We are engineers, analysts and designers who believe data should feel effortless. We partner with ambitious teams to design platforms that are elegant on the surface and rock-solid underneath." />
       </section>

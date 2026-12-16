@@ -3,6 +3,7 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useEffect, useRef } from 'react'
+import { asset } from '@/lib/asset'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -82,6 +83,7 @@ export default function ScrollStory() {
                 style={{ inset: `${r * 15}%`, borderStyle: r === 1 ? 'dashed' : 'solid' }}
               />
             ))}
+            <div className="absolute inset-[7%] rounded-full border-2 border-transparent border-t-gold/70 border-r-gold/30" />
             {Array.from({ length: 10 }).map((_, i) => (
               <span
                 key={i}
@@ -102,7 +104,8 @@ export default function ScrollStory() {
                 style={{ background: 'linear-gradient(135deg, var(--brand), var(--brand-2))', opacity: 0.5 }}
               />
               <div className="absolute inset-0 grid place-items-center rounded-full bg-card shadow-2xl">
-                <span className="text-gradient text-4xl font-semibold tracking-tight">Z</span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={asset('/brand/icon.png')} alt="" className="w-[62%]" />
               </div>
             </div>
           </div>

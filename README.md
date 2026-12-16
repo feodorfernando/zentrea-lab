@@ -1,6 +1,6 @@
-# Zentrea Lab — website + admin
+# Zenovant Technologies — website + admin
 
-A modern, Apple-inspired marketing site for Zentrea Lab with a built-in admin panel.
+A modern, Apple-inspired marketing site for Zenovant Technologies with a built-in admin panel.
 
 **Stack:** Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · Motion · GSAP ScrollTrigger · Lenis · Payload CMS 3 · SQLite (local) / Postgres (production)
 
@@ -32,6 +32,18 @@ npm run dev
 
 Changes are saved as drafts until you click **Publish changes**. Items without an image get a generated
 gradient visual in their accent colour, so the site never looks empty.
+
+## Page structure for products and solutions
+
+Each product and solution page follows the same story. In the admin it's filled in from the tabs **The Challenge**, **The Solution** and **The Benefits**:
+
+1. **The Challenge**: a problem statement that lights up as you scroll, plus pain-point cards
+2. **The Solution**: numbered steps along a line that draws itself as you scroll
+3. **Key capabilities**: the features list
+4. **The Benefits**: headline numbers (such as 60% or 3x) that count up
+5. **Explore our platform and solutions**: added automatically from your other products and solutions
+
+Brand: logo files are in `public/brand/`, and colours are in `src/app/(frontend)/globals.css`.
 
 ## Where things are
 

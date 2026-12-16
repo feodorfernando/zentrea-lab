@@ -50,8 +50,8 @@ export default async function Home() {
           <Reveal>
             <p className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-card/60 px-4 py-1.5 text-[13px] text-muted backdrop-blur">
               <span className="relative flex size-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-2 opacity-60" />
-                <span className="relative inline-flex size-2 rounded-full bg-brand-2" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-60" />
+                <span className="relative inline-flex size-2 rounded-full bg-gold" />
               </span>
               {settings.heroEyebrow}
             </p>
@@ -82,7 +82,7 @@ export default async function Home() {
 
       {/* STATEMENT */}
       <section className="container-x py-28 sm:py-40">
-        <p className="eyebrow mb-6">Why Zentrea Lab</p>
+        <p className="eyebrow mb-6">Why Zenovant Technologies</p>
         <TextFill text="Most companies are drowning in data and starving for insight. We design the systems that change that — fast, secure and built to last." />
       </section>
 

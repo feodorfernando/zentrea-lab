@@ -1,19 +1,13 @@
-export default function Logo({ className = '' }: { className?: string }) {
+import { asset } from '@/lib/asset'
+
+/** Zenovant Technologies logo: navy wordmark on light backgrounds, white wordmark in dark mode. */
+export default function Logo({ className = 'h-8' }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2 font-semibold tracking-[-0.03em] ${className}`}>
-      <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden>
-        <defs>
-          <linearGradient id="zl" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="var(--brand)" />
-            <stop offset="1" stopColor="var(--brand-2)" />
-          </linearGradient>
-        </defs>
-        <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#zl)" />
-        <path d="M10 11h12l-12 10h12" stroke="white" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      <span>
-        Zentrea<span className="font-normal text-muted"> Lab</span>
-      </span>
+    <span className={`inline-flex items-center ${className}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={asset('/brand/logo-light.png')} alt="Zenovant Technologies" className="h-full w-auto dark:hidden" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={asset('/brand/logo-dark.png')} alt="Zenovant Technologies" className="hidden h-full w-auto dark:block" />
     </span>
   )
 }

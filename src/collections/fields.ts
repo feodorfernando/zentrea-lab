@@ -73,3 +73,69 @@ export const seoField: Field = {
     { name: 'metaDescription', type: 'textarea' },
   ],
 }
+
+/**
+ * The story told on every product and solution page:
+ * The Challenge → The Solution → The Benefits (then "Explore our platform and solutions" is automatic).
+ */
+export const storyFields: Field = {
+  type: 'tabs',
+  tabs: [
+    {
+      label: 'The Challenge',
+      name: 'challenge',
+      description: 'The problem your customer faces, in their words.',
+      fields: [
+        { name: 'intro', type: 'textarea', admin: { description: 'One or two sentences. Shown large, lighting up as visitors scroll.' } },
+        {
+          name: 'points',
+          type: 'array',
+          labels: { singular: 'Pain point', plural: 'Pain points' },
+          maxRows: 6,
+          fields: [
+            { name: 'title', type: 'text', required: true },
+            { name: 'description', type: 'textarea' },
+          ],
+        },
+      ],
+    },
+    {
+      label: 'The Solution',
+      name: 'approach',
+      description: 'How we solve it: shown as numbered steps.',
+      fields: [
+        { name: 'intro', type: 'textarea' },
+        {
+          name: 'steps',
+          type: 'array',
+          labels: { singular: 'Step', plural: 'Steps' },
+          maxRows: 6,
+          fields: [
+            { name: 'title', type: 'text', required: true },
+            { name: 'description', type: 'textarea' },
+          ],
+        },
+      ],
+    },
+    {
+      label: 'The Benefits',
+      fields: [
+        {
+          name: 'benefits',
+          type: 'array',
+          labels: { singular: 'Benefit', plural: 'Benefits' },
+          maxRows: 6,
+          fields: [
+            {
+              name: 'value',
+              type: 'text',
+              admin: { description: 'Optional headline number, e.g. "60%", "3x", "24/7". Numbers count up on screen.' },
+            },
+            { name: 'title', type: 'text', required: true },
+            { name: 'description', type: 'textarea' },
+          ],
+        },
+      ],
+    },
+  ],
+}

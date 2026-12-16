@@ -8,7 +8,7 @@ export default async function Footer() {
     <footer className="border-t border-line bg-bg-soft text-[13px] text-muted">
       <div className="container-x grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-4">
-          <Logo className="text-base text-fg" />
+          <Logo className="h-10" />
           <p className="max-w-[28ch]">Data platforms, AI and analytics — engineered with care.</p>
         </div>
         <div>
@@ -42,7 +42,7 @@ export default async function Footer() {
         </div>
       </div>
       <div className="container-x flex flex-col justify-between gap-2 border-t border-line py-6 sm:flex-row">
-        <p>© {new Date().getFullYear()} Zentrea Lab. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Zenovant Technologies. All rights reserved.</p>
         <p>Designed &amp; built in-house.</p>
       </div>
     </footer>
