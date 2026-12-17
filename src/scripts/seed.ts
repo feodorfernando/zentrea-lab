@@ -86,7 +86,10 @@ async function run() {
   for (const [i, p] of partners.entries()) {
     const exists = await payload.find({ collection: 'partners', where: { name: { equals: p.name } }, limit: 1 })
     if (exists.docs.length) continue
-    await payload.create({ collection: 'partners', data: { ...p, order: i } })
+    await payload.create({
+      collection: 'partners',
+      data: { ...p, order: i, logo: p.logo ? await upload('media', p.logo, p.name) : undefined },
+    })
     payload.logger.info(`Created partner: ${p.name}`)
   }
 

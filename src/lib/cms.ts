@@ -94,7 +94,14 @@ const staticInsights: Insight[] = demo.insights.map((x, i) => {
     updatedAt: now,
   }
 }).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-const staticPartners: Partner[] = demo.partners.map((p, i) => ({ ...p, id: i + 1, order: i, createdAt: now, updatedAt: now }))
+const staticPartners: Partner[] = demo.partners.map((p, i) => ({
+  ...p,
+  id: i + 1,
+  order: i,
+  logo: p.logo ? media(p.logo, p.name) : null,
+  createdAt: now,
+  updatedAt: now,
+}))
 const staticSettings: SiteSetting = {
   id: 1,
   ...demo.settings,

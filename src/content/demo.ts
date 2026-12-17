@@ -353,16 +353,22 @@ export const insights: DemoInsight[] = [
   },
 ]
 
-/* ---------- Partners (placeholders: replace with your real partners) ---------- */
-export const partners: { name: string; category: 'technology' | 'cloud' | 'data-ai' | 'consulting'; description: string }[] = [
-  { name: 'Northbeam Cloud', category: 'cloud', description: 'Cloud infrastructure partner for secure, scalable data platforms.' },
-  { name: 'Stratus Edge', category: 'cloud', description: 'Edge and hybrid-cloud hosting for IoT and low-latency workloads.' },
-  { name: 'Quartzline Data', category: 'data-ai', description: 'Cloud data warehouse partner for analytics at scale.' },
-  { name: 'Helio Analytics', category: 'data-ai', description: 'Visualisation and BI tooling partner.' },
-  { name: 'Corvid AI', category: 'data-ai', description: 'Machine learning platform partner for model training and serving.' },
-  { name: 'Arcadia Systems', category: 'technology', description: 'Enterprise integration and API management.' },
-  { name: 'Bluepeak Security', category: 'technology', description: 'Identity, access and data security partner.' },
-  { name: 'Meridian Advisory', category: 'consulting', description: 'Strategy and change-management partner for large transformations.' },
+/* ---------- Partners ---------- */
+export const partners: {
+  name: string
+  category: 'technology' | 'cloud' | 'data-ai' | 'consulting'
+  description: string
+  url?: string
+  logo?: string // path under /public
+}[] = [
+  {
+    name: 'Energica Technologies',
+    category: 'technology',
+    description:
+      'IT services company delivering industry-specific solutions, solution accelerators and platform-based digital cloud services, with a focus on value-driven transformation.',
+    url: 'https://energica-technologies.com',
+    logo: '/partners/energica.png',
+  },
 ]
 
 export const settings = {
