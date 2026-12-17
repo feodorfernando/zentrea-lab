@@ -40,7 +40,8 @@ export default function Visual({
     return (
       <div className={`relative overflow-hidden ${className}`}>
         <Image
-          src={media.url!}
+          // Uploads served by this site come back as absolute URLs; make them relative for next/image.
+          src={media.url!.replace(/^https?:\/\/[^/]+(?=\/api\/media\/)/, '')}
           alt={media.alt}
           fill
           sizes={sizes}

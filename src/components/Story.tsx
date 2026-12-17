@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import type { Product, Solution } from '@/payload-types'
-import Counter from './Counter'
-import FeatureGrid from './FeatureGrid'
+import { Benefits, Features } from './ProductSections'
 import Reveal from './Reveal'
 import SpotlightCard from './SpotlightCard'
 import Steps from './Steps'
@@ -11,15 +10,8 @@ import WordReveal from './WordReveal'
 
 type Doc = Solution | Product
 
-/** "60%" → counts up to 60 then shows "%". Values like "24/7" are shown as-is. */
-function Stat({ value }: { value: string }) {
-  const m = value.match(/^(\d+(?:\.\d+)?)(\D*)$/)
-  if (!m) return <>{value}</>
-  return <Counter value={Number(m[1])} suffix={m[2]} />
-}
-
-/** The Challenge → The Solution → Key capabilities → The Benefits */
-export function StorySections({ doc }: { doc: Doc }) {
+/** Solution pages: The Challenge → The Solution → Key capabilities → The Benefits */
+export function StorySections({ doc }: { doc: Solution }) {
   const { challenge, approach, benefits, features } = doc
   return (
     <>
@@ -55,41 +47,8 @@ export function StorySections({ doc }: { doc: Doc }) {
         </section>
       )}
 
-      {features?.length ? (
-        <section className="container-x py-24 sm:py-32">
-          <Reveal><p className="eyebrow mb-4">Key capabilities</p></Reveal>
-          <WordReveal as="h2" text="Everything you need, *built in.*" className="h2 mb-12" />
-          <FeatureGrid features={features} />
-        </section>
-      ) : null}
-
-      {benefits?.length ? (
-        <section id="benefits" className="container-x scroll-mt-28 pb-24 sm:pb-36">
-          <div className="noise relative overflow-hidden rounded-[36px] bg-gradient-to-br from-brand-deep via-brand to-[#2f8cf0] px-6 py-16 text-white sm:px-14 sm:py-24">
-            <div
-              className="absolute -top-1/3 -right-1/4 h-[120%] w-[70%] rounded-full opacity-40 blur-3xl"
-              style={{ background: 'radial-gradient(closest-side, rgb(255 255 255 / 0.3), transparent), radial-gradient(closest-side at 30% 70%, var(--brand-2), transparent)' }}
-            />
-            <div className="relative">
-              <Reveal><p className="mb-4 flex items-center gap-2 text-sm font-medium text-white/75"><span className="size-1.5 rounded-full bg-white" />The Benefits</p></Reveal>
-              <WordReveal as="h2" text="What changes for *you.*" className="h2 mb-14" />
-              <div className={`grid gap-10 sm:grid-cols-2 ${benefits.length >= 3 ? 'lg:grid-cols-3' : ''}`}>
-                {benefits.map((b, i) => (
-                  <Reveal key={b.id ?? i} delay={i * 0.1} className="border-t border-white/25 pt-6">
-                    {b.value && (
-                      <p className="mb-3 bg-gradient-to-r from-white to-[#cfe6ff] bg-clip-text text-[clamp(3rem,6vw,4.75rem)] leading-none font-semibold tracking-[-0.045em] text-transparent">
-                        <Stat value={b.value} />
-                      </p>
-                    )}
-                    <h3 className="text-lg font-semibold">{b.title}</h3>
-                    {b.description && <p className="mt-1 text-[15px] leading-relaxed text-white/80">{b.description}</p>}
-                  </Reveal>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-      ) : null}
+      <Features features={features} eyebrow="Key capabilities" />
+      <Benefits benefits={benefits} />
     </>
   )
 }

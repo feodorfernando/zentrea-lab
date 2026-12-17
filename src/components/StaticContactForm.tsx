@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 
 const field =
-  'w-full rounded-2xl border border-line bg-card px-4 py-3.5 text-[15px] outline-none transition-[border-color,box-shadow] placeholder:text-muted/70 focus:border-brand focus:ring-4 focus:ring-brand/15'
+  'w-full rounded-[4px] border border-line bg-bg px-4 py-3.5 text-fg text-[15px] outline-none transition-[border-color,box-shadow] placeholder:text-muted/70 focus:border-brand focus:ring-4 focus:ring-brand/15'
 
 /**
  * Contact form for the static (no-server) version of the site.
@@ -41,7 +41,7 @@ export default function StaticContactForm({ interests, email }: { interests: str
   return (
     <AnimatePresence mode="wait">
       {state === 'sent' ? (
-        <motion.div key="done" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="card grid min-h-[420px] place-items-center p-10 text-center">
+        <motion.div key="done" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="grid min-h-[360px] place-items-center p-6 text-center">
           <div>
             <div className="mx-auto mb-6 grid size-16 place-items-center rounded-full bg-gradient-to-br from-brand to-brand-2 text-white">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M5 12l5 5L20 7" /></svg>
@@ -53,7 +53,7 @@ export default function StaticContactForm({ interests, email }: { interests: str
           </div>
         </motion.div>
       ) : (
-        <motion.form key="form" onSubmit={onSubmit} exit={{ opacity: 0, y: -10 }} className="card space-y-4 p-6 sm:p-8">
+        <motion.form key="form" onSubmit={onSubmit} exit={{ opacity: 0, y: -10 }} className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
             <input className={field} name="name" placeholder="Your name" required autoComplete="name" />
             <input className={field} name="email" type="email" placeholder="Work email" required autoComplete="email" />

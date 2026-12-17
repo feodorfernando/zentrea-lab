@@ -1,10 +1,13 @@
 import { GeistMono } from 'geist/font/mono'
-import { GeistSans } from 'geist/font/sans'
+import { Inter, Raleway } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
 import Footer from '@/components/Footer'
 import Nav from '@/components/Nav'
 import Providers from '@/components/Providers'
 import './globals.css'
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
+const raleway = Raleway({ subsets: ['latin'], variable: '--font-raleway', weight: ['600', '700', '800'], display: 'swap' })
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'),
@@ -17,13 +20,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#061a3d' },
+    { media: '(prefers-color-scheme: dark)', color: '#000031' },
   ],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${raleway.variable} ${GeistMono.variable}`}>
       <body>
         <Providers>
           <Nav />

@@ -20,7 +20,9 @@ const nextConfig: NextConfig = {
   env: { STATIC_SITE: isStatic ? '1' : '', NEXT_PUBLIC_BASE_PATH: isStatic ? basePath : '' },
   images: {
     unoptimized: isStatic,
-    localPatterns: [{ pathname: '/api/media/file/**' }],
+    localPatterns: [{ pathname: '/api/media/file/**' }, { pathname: '/images/**' }, { pathname: '/insights/**' }],
+    // Uploads stored on Vercel Blob (when BLOB_READ_WRITE_TOKEN is set)
+    remotePatterns: [{ protocol: 'https', hostname: '*.public.blob.vercel-storage.com' }],
   },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {

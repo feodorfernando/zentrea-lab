@@ -3,7 +3,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-raleway), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   --color-bg: var(--bg);
@@ -15,37 +16,45 @@
   --color-brand: var(--brand);
   --color-brand-2: var(--brand-2);
   --color-brand-deep: var(--brand-deep);
+  --color-navy: var(--navy);
+  --color-navy-2: var(--navy-2);
+  --color-text: var(--text);
 
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root {
-  /* Zenovant blue & white */
+  /* Zenovant: navy & bright blue on white (enterprise style) */
   --bg: #ffffff;
-  --bg-soft: #f0f6ff;
-  --fg: #0b2a5b;
-  --muted: #5a6f8f;
-  --line: rgb(21 97 214 / 0.12);
+  --bg-soft: #f3f4f6;
+  --fg: #00005c;
+  --text: #364153;
+  --muted: #5d6879;
+  --line: #e3e6ec;
   --card: #ffffff;
-  --brand: #1561d6;
-  --brand-deep: #0b3f9e;
-  --brand-2: #38a5ff;
-  --glass: rgb(255 255 255 / 0.78);
+  --brand: #0073e6;
+  --brand-deep: #00005c;
+  --brand-2: #3d9bff;
+  --navy: #00005c;
+  --navy-2: #000031;
+  --glass: rgb(255 255 255 / 0.85);
   color-scheme: light;
 }
 
-/* Dark mode: deep navy blue (not black) */
 .dark {
-  --bg: #061a3d;
-  --bg-soft: #0a2350;
-  --fg: #f2f7ff;
-  --muted: #9db3d6;
-  --line: rgb(160 200 255 / 0.14);
-  --card: #0c2a5c;
-  --brand: #4f95ff;
-  --brand-deep: #2a6fe0;
-  --brand-2: #7cc4ff;
-  --glass: rgb(6 26 61 / 0.7);
+  --bg: #000031;
+  --bg-soft: #00004a;
+  --fg: #ffffff;
+  --text: #d3d9e6;
+  --muted: #a3adc4;
+  --line: rgb(255 255 255 / 0.12);
+  --card: #000047;
+  --brand: #3d9bff;
+  --brand-deep: #0073e6;
+  --brand-2: #7cc0ff;
+  --navy: #00005c;
+  --navy-2: #000024;
+  --glass: rgb(0 0 49 / 0.8);
   color-scheme: dark;
 }
 
@@ -83,13 +92,16 @@ html.lenis body {
     @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
   }
   .eyebrow {
-    @apply text-sm font-medium tracking-wide text-muted;
+    @apply text-xs font-semibold tracking-[0.22em] uppercase text-brand;
+  }
+  .display, .h2, h1, h2, h3 {
+    font-family: var(--font-display);
   }
   .display {
-    @apply text-[clamp(2.75rem,7vw,6rem)] leading-[0.98] font-semibold tracking-[-0.045em];
+    @apply text-[clamp(2.5rem,6vw,5rem)] leading-[1.02] font-bold tracking-[-0.03em];
   }
   .h2 {
-    @apply text-[clamp(2rem,4.6vw,3.75rem)] leading-[1.04] font-semibold tracking-[-0.035em];
+    @apply text-[clamp(1.9rem,4vw,3.25rem)] leading-[1.08] font-bold tracking-[-0.025em];
   }
   .lead {
     @apply text-[clamp(1.0625rem,1.6vw,1.3125rem)] leading-relaxed text-muted;
@@ -106,7 +118,7 @@ html.lenis body {
     -webkit-backdrop-filter: saturate(180%) blur(20px);
   }
   .card {
-    @apply rounded-[28px] border border-line bg-card;
+    @apply rounded-lg border border-line bg-card;
   }
   .link-arrow {
     @apply inline-flex items-center gap-1 font-medium text-brand hover:underline underline-offset-4;
@@ -129,13 +141,13 @@ html.lenis body {
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-medium transition-[transform,background-color,opacity] duration-300 ease-apple active:scale-[0.97];
+  @apply inline-flex items-center justify-center gap-2 rounded-[4px] px-6 py-3 text-[15px] font-semibold transition-[transform,background-color,color,opacity] duration-300 ease-apple active:scale-[0.98];
 }
 @utility btn-primary {
-  @apply btn bg-brand text-white shadow-[0_8px_24px_-10px_var(--brand)] hover:bg-brand-deep;
+  @apply btn bg-navy text-white hover:bg-brand dark:bg-brand dark:hover:bg-brand-deep;
 }
 @utility btn-ghost {
-  @apply btn border border-brand/25 text-brand hover:bg-bg-soft dark:text-fg;
+  @apply btn border border-navy/25 text-navy hover:border-brand hover:text-brand dark:border-white/30 dark:text-white;
 }
 
 @keyframes marquee {
@@ -149,7 +161,7 @@ html.lenis body {
 
 /* Rich text from the CMS */
 .prose-z {
-  @apply text-[1.0625rem] leading-[1.75] text-fg/85;
+  @apply text-[1.0625rem] leading-[1.75] text-text;
 }
 .prose-z h2 { @apply mt-12 mb-4 text-3xl font-semibold tracking-tight text-fg; }
 .prose-z h3 { @apply mt-8 mb-3 text-xl font-semibold text-fg; }
@@ -165,3 +177,13 @@ html.lenis body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Navy band sections (Atos style): white text, blue accents */
+@utility band {
+  @apply relative overflow-hidden bg-navy text-white;
+  & .eyebrow { color: #7cc0ff; }
+}
+.lead { color: var(--text); }
+body { color: var(--text); }
+h1, h2, h3, .display, .h2 { color: var(--fg); }
+.band h1, .band h2, .band h3, .band .h2, .band .display { color: #fff; }

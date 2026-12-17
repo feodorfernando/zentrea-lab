@@ -10,8 +10,10 @@ import ThemeToggle from './ThemeToggle'
 const links = [
   { href: '/solutions', label: 'Solutions' },
   { href: '/products', label: 'Products' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/insights', label: 'Insights' },
+  { href: '/about', label: 'About Us' },
+  { href: '/partners', label: 'Partners' },
+  { href: '/contact', label: 'Contact Us' },
 ]
 
 export default function Nav() {
@@ -33,7 +35,7 @@ export default function Nav() {
       animate={{ y: hidden ? -72 : 0 }}
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-500 ${
-        scrolled || open ? 'glass border-b border-line' : 'border-b border-transparent'
+        scrolled || open ? 'glass border-b border-line shadow-[0_1px_12px_rgba(0,0,92,0.06)]' : 'border-b border-transparent'
       }`}
     >
       <nav className="container-x flex h-14 items-center justify-between">
@@ -41,21 +43,21 @@ export default function Nav() {
           <Logo className="h-8 sm:h-10" />
         </Link>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-0.5 lg:flex">
           {links.map((l) => {
             const active = pathname.startsWith(l.href)
             return (
               <li key={l.href}>
                 <Link
                   href={l.href}
-                  className={`relative rounded-full px-4 py-2 text-[13.5px] transition-colors ${
-                    active ? 'text-fg' : 'text-fg/65 hover:text-fg'
+                  className={`relative rounded-[4px] px-3.5 py-2 text-[14px] font-medium transition-colors ${
+                    active ? 'text-brand' : 'text-fg/75 hover:text-brand'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 -z-10 rounded-full bg-bg-soft"
+                      className="absolute inset-x-3 -bottom-[13px] -z-10 h-[2px] bg-brand"
                       transition={{ type: 'spring', stiffness: 400, damping: 34 }}
                     />
                   )}
@@ -68,11 +70,11 @@ export default function Nav() {
 
         <div className="flex items-center gap-1">
           <ThemeToggle />
-          <Link href="/contact" className="btn-primary ml-2 hidden !px-4 !py-1.5 text-[13px] md:inline-flex">
-            Talk to us
+          <Link href="/contact" className="btn-primary ml-2 hidden !px-4 !py-2 text-[13px] md:inline-flex">
+            Contact our experts <span aria-hidden>›</span>
           </Link>
           <button
-            className="grid size-9 place-items-center md:hidden"
+            className="grid size-9 place-items-center lg:hidden"
             aria-label="Menu"
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
@@ -92,7 +94,7 @@ export default function Nav() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="container-x overflow-hidden md:hidden"
+            className="container-x overflow-hidden lg:hidden"
           >
             {links.map((l, i) => (
               <motion.li

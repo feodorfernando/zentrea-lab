@@ -8,6 +8,9 @@ import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
 import { ContactSubmissions } from './collections/ContactSubmissions'
+import { Documents } from './collections/Documents'
+import { Insights } from './collections/Insights'
+import { Partners } from './collections/Partners'
 import { Media } from './collections/Media'
 import { Products } from './collections/Products'
 import { Solutions } from './collections/Solutions'
@@ -35,7 +38,7 @@ export default buildConfig({
     },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Solutions, Products, Media, ContactSubmissions, Users],
+  collections: [Solutions, Products, Insights, Partners, Media, Documents, ContactSubmissions, Users],
   globals: [SiteSettings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
@@ -57,7 +60,7 @@ export default buildConfig({
     // Uploaded images go to Vercel Blob when a token is present (needed on Vercel's read-only disk).
     vercelBlobStorage({
       enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
-      collections: { media: true },
+      collections: { media: true, documents: true },
       token: process.env.BLOB_READ_WRITE_TOKEN || '',
     }),
   ],

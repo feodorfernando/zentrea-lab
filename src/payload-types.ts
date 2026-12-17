@@ -69,7 +69,10 @@ export interface Config {
   collections: {
     solutions: Solution;
     products: Product;
+    insights: Insight;
+    partners: Partner;
     media: Media;
+    documents: Document;
     'contact-submissions': ContactSubmission;
     users: User;
     'payload-kv': PayloadKv;
@@ -81,7 +84,10 @@ export interface Config {
   collectionsSelect: {
     solutions: SolutionsSelect<false> | SolutionsSelect<true>;
     products: ProductsSelect<false> | ProductsSelect<true>;
+    insights: InsightsSelect<false> | InsightsSelect<true>;
+    partners: PartnersSelect<false> | PartnersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    documents: DocumentsSelect<false> | DocumentsSelect<true>;
     'contact-submissions': ContactSubmissionsSelect<false> | ContactSubmissionsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -165,11 +171,33 @@ export interface Solution {
   };
   benefits?:
     | {
+        title: string;
         /**
          * Optional headline number, e.g. "60%", "3x", "24/7". Numbers count up on screen.
          */
         value?: string | null;
-        title: string;
+        icon?:
+          | (
+              | 'automation'
+              | 'shield'
+              | 'chart'
+              | 'api'
+              | 'workflow'
+              | 'users'
+              | 'search'
+              | 'bolt'
+              | 'cloud'
+              | 'database'
+              | 'lock'
+              | 'sparkles'
+              | 'eye'
+              | 'clock'
+              | 'globe'
+              | 'layers'
+              | 'target'
+              | 'savings'
+            )
+          | null;
         description?: string | null;
         id?: string | null;
       }[]
@@ -177,6 +205,28 @@ export interface Solution {
   features?:
     | {
         title: string;
+        icon?:
+          | (
+              | 'automation'
+              | 'shield'
+              | 'chart'
+              | 'api'
+              | 'workflow'
+              | 'users'
+              | 'search'
+              | 'bolt'
+              | 'cloud'
+              | 'database'
+              | 'lock'
+              | 'sparkles'
+              | 'eye'
+              | 'clock'
+              | 'globe'
+              | 'layers'
+              | 'target'
+              | 'savings'
+            )
+          | null;
         description?: string | null;
         id?: string | null;
       }[]
@@ -278,47 +328,91 @@ export interface Product {
    * Extra screenshots for the detail page.
    */
   gallery?: (number | Media)[] | null;
-  challenge?: {
+  overview?: {
     /**
-     * One or two sentences. Shown large, lighting up as visitors scroll.
+     * What the product is and who it is for. Separate paragraphs with a blank line.
      */
     intro?: string | null;
-    points?:
+    /**
+     * Short bullet points shown beside the overview.
+     */
+    highlights?:
       | {
-          title: string;
-          description?: string | null;
+          text: string;
           id?: string | null;
         }[]
       | null;
   };
-  approach?: {
-    intro?: string | null;
-    steps?:
-      | {
-          title: string;
-          description?: string | null;
-          id?: string | null;
-        }[]
-      | null;
-  };
+  features?:
+    | {
+        title: string;
+        icon?:
+          | (
+              | 'automation'
+              | 'shield'
+              | 'chart'
+              | 'api'
+              | 'workflow'
+              | 'users'
+              | 'search'
+              | 'bolt'
+              | 'cloud'
+              | 'database'
+              | 'lock'
+              | 'sparkles'
+              | 'eye'
+              | 'clock'
+              | 'globe'
+              | 'layers'
+              | 'target'
+              | 'savings'
+            )
+          | null;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   benefits?:
     | {
+        title: string;
         /**
          * Optional headline number, e.g. "60%", "3x", "24/7". Numbers count up on screen.
          */
         value?: string | null;
-        title: string;
+        icon?:
+          | (
+              | 'automation'
+              | 'shield'
+              | 'chart'
+              | 'api'
+              | 'workflow'
+              | 'users'
+              | 'search'
+              | 'bolt'
+              | 'cloud'
+              | 'database'
+              | 'lock'
+              | 'sparkles'
+              | 'eye'
+              | 'clock'
+              | 'globe'
+              | 'layers'
+              | 'target'
+              | 'savings'
+            )
+          | null;
         description?: string | null;
         id?: string | null;
       }[]
     | null;
-  features?:
-    | {
-        title: string;
-        description?: string | null;
-        id?: string | null;
-      }[]
-    | null;
+  productSheet?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * The PDF visitors download.
+     */
+    file?: (number | null) | Document;
+  };
   ctaLabel?: string | null;
   ctaUrl?: string | null;
   content?: {
@@ -359,6 +453,86 @@ export interface Product {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents".
+ */
+export interface Document {
+  id: number;
+  title: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "insights".
+ */
+export interface Insight {
+  id: number;
+  title: string;
+  type: 'white-paper' | 'infographic' | 'report';
+  publishedAt: string;
+  /**
+   * e.g. "8 min read" or "2 pages"
+   */
+  readTime?: string | null;
+  summary: string;
+  cover?: (number | null) | Media;
+  /**
+   * The PDF or image visitors download.
+   */
+  file?: (number | null) | Document;
+  /**
+   * Optional: link to an external page instead of a file.
+   */
+  externalUrl?: string | null;
+  /**
+   * Show on these product pages.
+   */
+  products?: (number | Product)[] | null;
+  solutions?: (number | Solution)[] | null;
+  /**
+   * URL part. Leave blank to generate from the title.
+   */
+  slug?: string | null;
+  /**
+   * Show on the home page.
+   */
+  featured?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "partners".
+ */
+export interface Partner {
+  id: number;
+  name: string;
+  category: 'technology' | 'cloud' | 'data-ai' | 'consulting';
+  /**
+   * Transparent PNG or SVG works best.
+   */
+  logo?: (number | null) | Media;
+  description?: string | null;
+  url?: string | null;
+  /**
+   * Lower numbers appear first.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -436,8 +610,20 @@ export interface PayloadLockedDocument {
         value: number | Product;
       } | null)
     | ({
+        relationTo: 'insights';
+        value: number | Insight;
+      } | null)
+    | ({
+        relationTo: 'partners';
+        value: number | Partner;
+      } | null)
+    | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'documents';
+        value: number | Document;
       } | null)
     | ({
         relationTo: 'contact-submissions';
@@ -525,8 +711,9 @@ export interface SolutionsSelect<T extends boolean = true> {
   benefits?:
     | T
     | {
-        value?: T;
         title?: T;
+        value?: T;
+        icon?: T;
         description?: T;
         id?: T;
       };
@@ -534,6 +721,7 @@ export interface SolutionsSelect<T extends boolean = true> {
     | T
     | {
         title?: T;
+        icon?: T;
         description?: T;
         id?: T;
       };
@@ -563,44 +751,40 @@ export interface ProductsSelect<T extends boolean = true> {
   summary?: T;
   image?: T;
   gallery?: T;
-  challenge?:
+  overview?:
     | T
     | {
         intro?: T;
-        points?:
+        highlights?:
           | T
           | {
-              title?: T;
-              description?: T;
+              text?: T;
               id?: T;
             };
-      };
-  approach?:
-    | T
-    | {
-        intro?: T;
-        steps?:
-          | T
-          | {
-              title?: T;
-              description?: T;
-              id?: T;
-            };
-      };
-  benefits?:
-    | T
-    | {
-        value?: T;
-        title?: T;
-        description?: T;
-        id?: T;
       };
   features?:
     | T
     | {
         title?: T;
+        icon?: T;
         description?: T;
         id?: T;
+      };
+  benefits?:
+    | T
+    | {
+        title?: T;
+        value?: T;
+        icon?: T;
+        description?: T;
+        id?: T;
+      };
+  productSheet?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        file?: T;
       };
   ctaLabel?: T;
   ctaUrl?: T;
@@ -618,6 +802,41 @@ export interface ProductsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "insights_select".
+ */
+export interface InsightsSelect<T extends boolean = true> {
+  title?: T;
+  type?: T;
+  publishedAt?: T;
+  readTime?: T;
+  summary?: T;
+  cover?: T;
+  file?: T;
+  externalUrl?: T;
+  products?: T;
+  solutions?: T;
+  slug?: T;
+  featured?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "partners_select".
+ */
+export interface PartnersSelect<T extends boolean = true> {
+  name?: T;
+  category?: T;
+  logo?: T;
+  description?: T;
+  url?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -660,6 +879,24 @@ export interface MediaSelect<T extends boolean = true> {
               filename?: T;
             };
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents_select".
+ */
+export interface DocumentsSelect<T extends boolean = true> {
+  title?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

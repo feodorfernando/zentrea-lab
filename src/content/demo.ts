@@ -216,69 +216,153 @@ export const solutions: ({ title: string; tagline: string; accent: string; summa
   },
 ]
 
-export const products: ({ name: string; category: string; tagline: string; accent: string; summary: string; features: Item[] } & Story)[] = [
+type Icon = 'automation' | 'shield' | 'chart' | 'api' | 'workflow' | 'users' | 'search' | 'bolt' | 'cloud' | 'database' | 'lock' | 'sparkles' | 'eye' | 'clock' | 'globe' | 'layers' | 'target' | 'savings'
+type Feature = { title: string; description: string; icon: Icon }
+type Benefit = Feature & { value?: string }
+
+export type DemoProduct = {
+  name: string
+  category: string
+  tagline: string
+  accent: string
+  summary: string
+  image: string
+  overview: { intro: string; highlights: string[] }
+  features: Feature[]
+  benefits: Benefit[]
+  productSheet: { title: string; description: string; file: string }
+}
+
+export const products: DemoProduct[] = [
   {
-    name: 'Zenovant Flow', category: 'Data pipeline platform', tagline: 'Every source. One flow.', accent: 'blue',
-    summary: 'A visual, code-friendly pipeline builder with 200+ connectors, built-in quality checks and real-time monitoring.',
-    challenge: {
-      intro: 'Data teams spend most of their time maintaining brittle integrations instead of delivering insight.',
-      points: [
-        { title: 'Endless custom scripts', description: 'Every new source means another integration to build and babysit.' },
-        { title: 'Bad data slips through', description: 'Errors are discovered downstream, after reports are already wrong.' },
-        { title: 'No visibility', description: 'When a load fails, nobody knows what broke or what it affects.' },
-      ],
+    name: 'Zenovant Flow', category: 'Data integration platform', tagline: 'Every source. One flow.', accent: 'blue',
+    summary: 'A visual, code-friendly pipeline platform with 200+ connectors, built-in quality checks and real-time monitoring.',
+    image: '/images/data-engineering.jpg',
+    overview: {
+      intro: 'Zenovant Flow is a data integration platform that connects, transforms and monitors every data pipeline in one place. It replaces fragile scripts and one-off jobs with governed, observable flows that analysts and engineers can build together.\n\nIt runs in your own cloud or as a managed service, and is designed for organisations that need reliable, auditable data at scale: banks, insurers, manufacturers and fast-growing digital businesses.',
+      highlights: ['200+ ready-made connectors', 'Batch and real-time streaming', 'Built-in data quality gates', 'Live lineage and alerting', 'Deploy in your cloud or fully managed', 'Role-based access and audit trail'],
     },
-    approach: {
-      intro: 'Zenovant Flow gives you one place to connect, transform, test and monitor every pipeline.',
-      steps: [
-        { title: 'Connect in minutes', description: 'Choose from 200+ ready connectors, or add your own with a simple SDK.' },
-        { title: 'Transform visually or in SQL', description: 'Drag-and-drop for analysts, full code for engineers — same pipeline.' },
-        { title: 'Guard quality', description: 'Built-in checks quarantine bad records before they reach your warehouse.' },
-        { title: 'Monitor everything', description: 'Live lineage, alerts and run history in one view.' },
-      ],
-    },
-    benefits: [
-      { value: '10x', title: 'Faster integrations', description: 'New sources go live in hours instead of weeks.' },
-      { value: '60%', title: 'Less maintenance', description: 'Managed connectors adapt to API and schema changes.' },
-      { value: '99.9%', title: 'Data you can trust', description: 'Quality gates stop errors at the door.' },
-    ],
     features: [
-      { title: '200+ connectors', description: 'Databases, SaaS apps, files and event streams.' },
-      { title: 'Quality gates', description: 'Bad data is caught and quarantined automatically.' },
-      { title: 'Live lineage', description: 'See exactly how data moves through your stack.' },
+      { title: 'Universal connectors', icon: 'api', description: 'Databases, SaaS applications, files, APIs and event streams, with automatic schema detection.' },
+      { title: 'Visual & SQL transformations', icon: 'workflow', description: 'Drag-and-drop for analysts, full SQL and Python for engineers, on the same pipeline.' },
+      { title: 'Real-time streaming', icon: 'bolt', description: 'Change-data-capture and streaming ingestion keep data fresh to the second.' },
+      { title: 'Data quality gates', icon: 'shield', description: 'Rules and anomaly checks quarantine bad records before they reach your warehouse.' },
+      { title: 'Lineage & impact analysis', icon: 'layers', description: 'See where every field comes from and what breaks if a source changes.' },
+      { title: 'Monitoring & alerting', icon: 'eye', description: 'Run history, SLAs and alerts by email, Slack or Teams.' },
+      { title: 'Orchestration', icon: 'clock', description: 'Schedules, dependencies and automatic retries without extra tooling.' },
+      { title: 'Security & governance', icon: 'lock', description: 'SSO, role-based access, encryption and a complete audit trail.' },
+      { title: 'Cloud-native deployment', icon: 'cloud', description: 'Runs on AWS, Azure or Google Cloud, or as a fully managed service.' },
     ],
+    benefits: [
+      { title: 'Faster integrations', value: '10x', icon: 'bolt', description: 'New sources go live in hours instead of weeks.' },
+      { title: 'Less maintenance', value: '60%', icon: 'savings', description: 'Managed connectors adapt to API and schema changes automatically.' },
+      { title: 'Trusted data', value: '99.9%', icon: 'shield', description: 'Quality gates stop errors at the door, not in the boardroom.' },
+      { title: 'Lower total cost', icon: 'chart', description: 'One platform replaces a patchwork of scripts, schedulers and tools.' },
+      { title: 'Audit-ready', icon: 'lock', description: 'Every run, change and access is logged for compliance teams.' },
+      { title: 'Happier teams', icon: 'users', description: 'Engineers stop firefighting and analysts stop waiting.' },
+    ],
+    productSheet: {
+      title: 'Zenovant Flow Product Sheet',
+      description: 'A two-page overview of Zenovant Flow: architecture, key features, deployment options and the business outcomes our customers see.',
+      file: '/downloads/zenovant-flow-product-sheet.pdf',
+    },
   },
   {
-    name: 'Zenovant Insight', category: 'Analytics & AI', tagline: 'Ask your data anything.', accent: 'violet',
-    summary: 'Natural-language analytics on top of your warehouse — ask a question, get a governed, explainable answer and chart.',
-    challenge: {
-      intro: 'Business teams wait days for simple answers, because every question has to go through an overloaded data team.',
-      points: [
-        { title: 'Analyst bottleneck', description: 'Ad-hoc requests pile up and strategic work gets delayed.' },
-        { title: 'Complex tools', description: 'Traditional BI tools need training most people never get.' },
-        { title: 'Untrusted answers', description: 'Self-made spreadsheets lead to conflicting numbers.' },
-      ],
+    name: 'Zenovant Insight', category: 'Analytics & AI platform', tagline: 'Ask your data anything.', accent: 'violet',
+    summary: 'Natural-language analytics on top of your warehouse: ask a question, get a governed, explainable answer and chart.',
+    image: '/images/ai-machine-learning.jpg',
+    overview: {
+      intro: 'Zenovant Insight lets anyone in your organisation ask questions of your data in plain English and get accurate, governed answers in seconds, with the chart, the explanation and the SQL behind it.\n\nIt sits on top of your existing warehouse and uses the metric definitions your data team has approved, so self-service never means conflicting numbers.',
+      highlights: ['Plain-English questions, SQL-accurate answers', 'Uses your certified metrics', 'Explains every answer', 'Works with Snowflake, BigQuery, Databricks and Postgres', 'Shareable live reports', 'Enterprise security and access control'],
     },
-    approach: {
-      intro: 'Zenovant Insight lets anyone ask questions in plain English — and answers with your approved metrics.',
-      steps: [
-        { title: 'Connect your warehouse', description: 'Works with Snowflake, BigQuery, Databricks, Postgres and more.' },
-        { title: 'Use governed metrics', description: 'Answers always use the KPI definitions your data team approved.' },
-        { title: 'Ask & explore', description: 'Type a question, get a chart, an explanation and the SQL behind it.' },
-        { title: 'Share stories', description: 'Turn findings into live reports your team can follow.' },
-      ],
-    },
-    benefits: [
-      { value: '80%', title: 'Fewer ad-hoc requests', description: 'Teams answer their own questions safely.' },
-      { value: '30s', title: 'To an answer', description: 'From question to chart in seconds, not days.' },
-      { value: '100%', title: 'Transparent', description: 'Every answer shows its logic and source data.' },
-    ],
     features: [
-      { title: 'Natural-language queries', description: 'Plain-English questions, SQL-accurate answers.' },
-      { title: 'Governed metrics', description: 'Answers always use your approved definitions.' },
-      { title: 'Shareable stories', description: 'Turn findings into live, interactive reports.' },
+      { title: 'Natural-language queries', icon: 'search', description: 'Type a question, get a chart and a written explanation in seconds.' },
+      { title: 'Governed semantic layer', icon: 'layers', description: 'Answers always use the KPI definitions your data team approved.' },
+      { title: 'Explainable AI', icon: 'eye', description: 'See the logic, filters and SQL behind every answer.' },
+      { title: 'Smart alerts', icon: 'bolt', description: 'Get notified when a metric moves unexpectedly, with the likely cause.' },
+      { title: 'Forecasting', icon: 'chart', description: 'Built-in time-series forecasting on any metric.' },
+      { title: 'Data stories', icon: 'sparkles', description: 'Turn findings into live, interactive reports your team can follow.' },
+      { title: 'Row-level security', icon: 'lock', description: 'Users only ever see the data they are allowed to see.' },
+      { title: 'Collaboration', icon: 'users', description: 'Comment, share and subscribe to questions and reports.' },
+      { title: 'Embeddable', icon: 'api', description: 'Embed answers and dashboards in your own apps and portals.' },
     ],
+    benefits: [
+      { title: 'Fewer ad-hoc requests', value: '80%', icon: 'savings', description: 'Teams answer their own questions safely.' },
+      { title: 'To an answer', value: '30s', icon: 'clock', description: 'From question to chart in seconds, not days.' },
+      { title: 'Transparent', value: '100%', icon: 'eye', description: 'Every answer shows its logic and source data.' },
+      { title: 'One version of the truth', icon: 'target', description: 'Certified metrics end the debate about whose numbers are right.' },
+      { title: 'Data culture', icon: 'users', description: 'Everyone can use data, not just analysts.' },
+      { title: 'Faster decisions', icon: 'bolt', description: 'Leaders see what changed and why, at a glance.' },
+    ],
+    productSheet: {
+      title: 'Zenovant Insight Product Sheet',
+      description: 'A two-page overview of Zenovant Insight: how natural-language analytics works, supported platforms, security model and typical results.',
+      file: '/downloads/zenovant-insight-product-sheet.pdf',
+    },
   },
+]
+
+/* ---------- Insights: white papers, infographics, reports ---------- */
+export type DemoInsight = {
+  title: string
+  type: 'white-paper' | 'infographic' | 'report'
+  publishedAt: string
+  readTime: string
+  summary: string
+  products: string[] // product names
+  solutions: string[] // solution titles
+  points: string[] // used to generate the sample file
+}
+
+export const insights: DemoInsight[] = [
+  {
+    title: 'From Data Silos to a Single Source of Truth', type: 'white-paper', publishedAt: '2026-11-18', readTime: '12 min read',
+    summary: 'A practical roadmap for consolidating fragmented data into a governed lakehouse without disrupting the business.',
+    products: ['Zenovant Flow'], solutions: ['Data Engineering', 'Cloud Data Platforms'],
+    points: ['Why data silos persist', 'The lakehouse reference architecture', 'A phased migration plan', 'Governance from day one', 'Measuring success'],
+  },
+  {
+    title: 'Putting Generative AI to Work, Safely', type: 'white-paper', publishedAt: '2026-10-28', readTime: '10 min read',
+    summary: 'How regulated organisations can deploy AI assistants grounded in their own data, with guardrails, audit trails and human oversight.',
+    products: ['Zenovant Insight'], solutions: ['AI & Machine Learning', 'Data Governance'],
+    points: ['Choosing the right use cases', 'Grounding AI in your own data', 'Guardrails and human review', 'Monitoring and auditability', 'A 90-day adoption plan'],
+  },
+  {
+    title: 'The Modern Data Stack at a Glance', type: 'infographic', publishedAt: '2026-11-05', readTime: '1 page',
+    summary: 'One visual map of the modern data platform: ingestion, storage, transformation, governance, analytics and AI.',
+    products: ['Zenovant Flow'], solutions: ['Data Engineering'],
+    points: ['Ingest', 'Store', 'Transform', 'Govern', 'Analyse', 'Activate'],
+  },
+  {
+    title: '7 Signs Your Analytics Needs a Semantic Layer', type: 'infographic', publishedAt: '2026-09-22', readTime: '1 page',
+    summary: 'Conflicting KPIs, slow reports and dashboard sprawl: a quick visual checklist for analytics leaders.',
+    products: ['Zenovant Insight'], solutions: ['Analytics & BI'],
+    points: ['Meetings start with “whose numbers are right?”', 'The same KPI is calculated five ways', 'Reports take days to build', 'Hundreds of dashboards, few trusted', 'Analysts are a bottleneck', 'Definitions live in spreadsheets', 'Nobody can explain a number’s source'],
+  },
+  {
+    title: 'State of Data Readiness 2026', type: 'report', publishedAt: '2026-12-02', readTime: '24 pages',
+    summary: 'How organisations are preparing their data for AI: maturity levels, common blockers and the practices of leaders.',
+    products: ['Zenovant Flow', 'Zenovant Insight'], solutions: ['AI & Machine Learning', 'Data Governance'],
+    points: ['Executive summary', 'Data maturity model', 'Top blockers to AI adoption', 'What leaders do differently', 'Recommendations'],
+  },
+  {
+    title: 'Cloud Data Platform Cost Benchmark', type: 'report', publishedAt: '2026-08-14', readTime: '18 pages',
+    summary: 'Where cloud data budgets really go, and the optimisation practices that cut spend without slowing teams down.',
+    products: ['Zenovant Flow'], solutions: ['Cloud Data Platforms'],
+    points: ['Methodology', 'Where the money goes', 'Common sources of waste', 'FinOps practices that work', 'Recommendations'],
+  },
+]
+
+/* ---------- Partners (placeholders: replace with your real partners) ---------- */
+export const partners: { name: string; category: 'technology' | 'cloud' | 'data-ai' | 'consulting'; description: string }[] = [
+  { name: 'Northbeam Cloud', category: 'cloud', description: 'Cloud infrastructure partner for secure, scalable data platforms.' },
+  { name: 'Stratus Edge', category: 'cloud', description: 'Edge and hybrid-cloud hosting for IoT and low-latency workloads.' },
+  { name: 'Quartzline Data', category: 'data-ai', description: 'Cloud data warehouse partner for analytics at scale.' },
+  { name: 'Helio Analytics', category: 'data-ai', description: 'Visualisation and BI tooling partner.' },
+  { name: 'Corvid AI', category: 'data-ai', description: 'Machine learning platform partner for model training and serving.' },
+  { name: 'Arcadia Systems', category: 'technology', description: 'Enterprise integration and API management.' },
+  { name: 'Bluepeak Security', category: 'technology', description: 'Identity, access and data security partner.' },
+  { name: 'Meridian Advisory', category: 'consulting', description: 'Strategy and change-management partner for large transformations.' },
 ]
 
 export const settings = {

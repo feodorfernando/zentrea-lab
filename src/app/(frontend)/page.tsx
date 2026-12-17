@@ -11,7 +11,10 @@ import SpotlightCard from '@/components/SpotlightCard'
 import TextFill from '@/components/TextFill'
 import Visual from '@/components/Visual'
 import WordReveal from '@/components/WordReveal'
-import { getProducts, getSettings, getSolutions } from '@/lib/cms'
+import { InsightsBrowser } from '@/components/Insights'
+import PartnerLogo from '@/components/PartnerLogo'
+import SectionHead from '@/components/SectionHead'
+import { getInsights, getPartners, getProducts, getSettings, getSolutions } from '@/lib/cms'
 
 const capabilities = [
   'Data engineering', 'Lakehouse architecture', 'Real-time streaming', 'dbt & modelling', 'MLOps',
@@ -22,11 +25,13 @@ const capabilities = [
 const bento = ['lg:col-span-4 lg:row-span-2', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-3', 'lg:col-span-3', 'lg:col-span-2']
 
 export default async function Home() {
-  const [settings, featuredSolutions, allSolutions, featuredProducts] = await Promise.all([
+  const [settings, featuredSolutions, allSolutions, featuredProducts, insights, partners] = await Promise.all([
     getSettings(),
     getSolutions({ featured: true }),
     getSolutions(),
     getProducts({ featured: true }),
+    getInsights({ limit: 3 }),
+    getPartners(),
   ])
   const solutions = (featuredSolutions.length ? featuredSolutions : allSolutions).slice(0, 6)
   const stats = settings.stats?.length
@@ -134,7 +139,7 @@ export default async function Home() {
         <div className="grid grid-cols-2 gap-y-14 lg:grid-cols-4">
           {stats.map((s, i) => (
             <Reveal key={s.id ?? i} delay={i * 0.08} className="border-l border-line pl-6">
-              <p className="text-[clamp(2.5rem,5vw,4rem)] font-semibold tracking-[-0.04em]">
+              <p className="font-display text-[clamp(2.5rem,5vw,4rem)] font-extrabold text-fg">
                 <Counter value={s.value} suffix={s.suffix ?? ''} />
               </p>
               <p className="mt-1 text-sm text-muted">{s.label}</p>
@@ -159,8 +164,8 @@ export default async function Home() {
                   <div className="card grid overflow-hidden lg:grid-cols-2">
                     <div className={`flex flex-col justify-center p-8 sm:p-14 ${i % 2 ? 'lg:order-2' : ''}`}>
                       {p.category && <p className="eyebrow mb-3">{p.category}</p>}
-                      <h3 className="text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">{p.name}</h3>
-                      {p.tagline && <p className="mt-3 text-xl text-fg/80">{p.tagline}</p>}
+                      <h3 className="text-4xl font-extrabold sm:text-5xl">{p.name}</h3>
+                      {p.tagline && <p className="mt-3 font-display text-xl font-bold text-brand">{p.tagline}</p>}
                       <p className="mt-4 text-muted">{p.summary}</p>
                       <div className="mt-8 flex flex-wrap gap-3">
                         <Link href={`/products/${p.slug}`} className="btn-primary">Learn more</Link>
@@ -177,6 +182,30 @@ export default async function Home() {
           )}
         </div>
       </section>
+
+      {/* LATEST INSIGHTS */}
+      {insights.length > 0 && (
+        <section className="container-x py-28 sm:py-36">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHead eyebrow="Latest insights" title="White Papers. Infographics. *Reports.*" />
+            <Reveal className="mb-12"><Link href="/insights" className="btn-ghost">All insights <span aria-hidden>›</span></Link></Reveal>
+          </div>
+          <InsightsBrowser insights={insights} showTabs={false} />
+        </section>
+      )}
+
+      {/* PARTNERS */}
+      {partners.length > 0 && (
+        <section className="border-t border-line py-16">
+          <div className="container-x flex flex-wrap items-center justify-between gap-x-12 gap-y-8">
+            <Reveal><p className="eyebrow">Our partners</p></Reveal>
+            {partners.slice(0, 4).map((p, i) => (
+              <Reveal key={p.id} delay={i * 0.05}><PartnerLogo partner={p} className="h-10" /></Reveal>
+            ))}
+            <Reveal><Link href="/partners" className="font-semibold text-brand hover:underline">All partners ›</Link></Reveal>
+          </div>
+        </section>
+      )}
 
       <CTA />
     </>

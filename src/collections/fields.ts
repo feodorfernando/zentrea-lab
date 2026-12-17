@@ -55,12 +55,43 @@ export const accentField: Field = {
   ],
 }
 
+/** Icons available for feature and benefit cards (drawn in src/components/Icon.tsx). */
+export const iconNames = [
+  'automation', 'shield', 'chart', 'api', 'workflow', 'users', 'search', 'bolt',
+  'cloud', 'database', 'lock', 'sparkles', 'eye', 'clock', 'globe', 'layers', 'target', 'savings',
+] as const
+
+export const iconField: Field = {
+  name: 'icon',
+  type: 'select',
+  defaultValue: 'sparkles',
+  options: iconNames.map((v) => ({ label: v[0].toUpperCase() + v.slice(1), value: v })),
+}
+
 export const featuresField: Field = {
   name: 'features',
   type: 'array',
   labels: { singular: 'Feature', plural: 'Features' },
   fields: [
-    { name: 'title', type: 'text', required: true },
+    { type: 'row', fields: [{ name: 'title', type: 'text', required: true }, iconField] },
+    { name: 'description', type: 'textarea' },
+  ],
+}
+
+export const benefitsField: Field = {
+  name: 'benefits',
+  type: 'array',
+  labels: { singular: 'Benefit', plural: 'Benefits' },
+  maxRows: 9,
+  fields: [
+    {
+      type: 'row',
+      fields: [
+        { name: 'title', type: 'text', required: true },
+        { name: 'value', type: 'text', admin: { description: 'Optional headline number, e.g. "60%", "3x", "24/7". Numbers count up on screen.' } },
+        iconField,
+      ],
+    },
     { name: 'description', type: 'textarea' },
   ],
 }
@@ -118,24 +149,42 @@ export const storyFields: Field = {
         },
       ],
     },
+    { label: 'The Benefits', fields: [benefitsField] },
+  ],
+}
+
+/**
+ * Product page content, in page order:
+ * Solution Overview → Solution Features → The Benefits → Product Sheet
+ * (Insights linked to the product and "Explore" are added automatically).
+ */
+export const productTabs: Field = {
+  type: 'tabs',
+  tabs: [
     {
-      label: 'The Benefits',
+      label: 'Solution Overview',
+      name: 'overview',
       fields: [
+        { name: 'intro', type: 'textarea', admin: { description: 'What the product is and who it is for. Separate paragraphs with a blank line.' } },
         {
-          name: 'benefits',
+          name: 'highlights',
           type: 'array',
-          labels: { singular: 'Benefit', plural: 'Benefits' },
-          maxRows: 6,
-          fields: [
-            {
-              name: 'value',
-              type: 'text',
-              admin: { description: 'Optional headline number, e.g. "60%", "3x", "24/7". Numbers count up on screen.' },
-            },
-            { name: 'title', type: 'text', required: true },
-            { name: 'description', type: 'textarea' },
-          ],
+          labels: { singular: 'Highlight', plural: 'Highlights' },
+          maxRows: 8,
+          admin: { description: 'Short bullet points shown beside the overview.' },
+          fields: [{ name: 'text', type: 'text', required: true }],
         },
+      ],
+    },
+    { label: 'Solution Features', fields: [featuresField] },
+    { label: 'The Benefits', fields: [benefitsField] },
+    {
+      label: 'Product Sheet',
+      name: 'productSheet',
+      fields: [
+        { name: 'title', type: 'text', defaultValue: 'Product Sheet' },
+        { name: 'description', type: 'textarea' },
+        { name: 'file', type: 'upload', relationTo: 'documents', admin: { description: 'The PDF visitors download.' } },
       ],
     },
   ],
