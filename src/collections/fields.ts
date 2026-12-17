@@ -156,7 +156,7 @@ export const storyFields: Field = {
 /**
  * Product page content, in page order:
  * Solution Overview → Solution Features → The Benefits → Product Sheet
- * (Insights linked to the product and "Explore" are added automatically).
+ * ("Explore" is added automatically).
  */
 export const productTabs: Field = {
   type: 'tabs',

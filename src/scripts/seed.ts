@@ -6,7 +6,7 @@
 import config from '@payload-config'
 import path from 'node:path'
 import { getPayload } from 'payload'
-import { insights, partners, products, settings, solutionContent, solutions, toSlug } from '../content/demo'
+import { partners, products, settings, solutionContent, solutions, toSlug } from '../content/demo'
 
 const solutionImages: Record<string, string> = {
   'data-engineering': '/images/data-engineering.jpg',
@@ -60,27 +60,6 @@ async function run() {
     if (exists.docs.length) await payload.update({ collection: 'products', id: exists.docs[0].id, data })
     else await payload.create({ collection: 'products', data })
     payload.logger.info(`${exists.docs.length ? 'Updated' : 'Created'} product: ${p.name}`)
-  }
-
-  const ids = async (collection: 'products' | 'solutions', titles: string[]) =>
-    (await Promise.all(titles.map((t) => payload.find({ collection, where: { slug: { equals: toSlug(t) } }, limit: 1, draft: true }))))
-      .flatMap((r) => r.docs.map((d) => d.id))
-
-  for (const x of insights) {
-    const slug = toSlug(x.title)
-    const exists = await payload.find({ collection: 'insights', where: { slug: { equals: slug } }, limit: 1, draft: true })
-    if (exists.docs.length && !process.env.SEED_UPDATE) continue
-    const data = {
-      title: x.title, slug, type: x.type, summary: x.summary, readTime: x.readTime,
-      publishedAt: new Date(x.publishedAt).toISOString(), featured: true, _status: 'published' as const,
-      cover: await upload('media', `/insights/${slug}-cover.jpg`, x.title),
-      file: await upload('documents', `/insights/${slug}.${x.type === 'infographic' ? 'png' : 'pdf'}`, x.title),
-      products: await ids('products', x.products),
-      solutions: await ids('solutions', x.solutions),
-    }
-    if (exists.docs.length) await payload.update({ collection: 'insights', id: exists.docs[0].id, data })
-    else await payload.create({ collection: 'insights', data })
-    payload.logger.info(`${exists.docs.length ? 'Updated' : 'Created'} insight: ${x.title}`)
   }
 
   for (const [i, p] of partners.entries()) {

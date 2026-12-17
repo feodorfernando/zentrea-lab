@@ -3,7 +3,7 @@ import { connection } from 'next/server'
 import { cache } from 'react'
 import * as demo from '@/content/demo'
 import { asset } from '@/lib/asset'
-import type { Document, Insight, Media, Partner, Product, SiteSetting, Solution } from '@/payload-types'
+import type { Document, Media, Partner, Product, SiteSetting, Solution } from '@/payload-types'
 
 /**
  * STATIC_SITE=1 builds a plain static site (e.g. for GitHub Pages) from src/content/demo.ts.
@@ -74,26 +74,6 @@ const staticProducts: Product[] = demo.products.map((p, i) => ({
   createdAt: now,
   updatedAt: now,
 }))
-const staticInsights: Insight[] = demo.insights.map((x, i) => {
-  const slug = demo.toSlug(x.title)
-  return {
-    id: i + 1,
-    slug,
-    title: x.title,
-    type: x.type,
-    publishedAt: new Date(x.publishedAt).toISOString(),
-    readTime: x.readTime,
-    summary: x.summary,
-    cover: media(`/insights/${slug}-cover.jpg`, x.title),
-    file: doc(`/insights/${slug}.${x.type === 'infographic' ? 'png' : 'pdf'}`, x.title),
-    products: staticProducts.filter((p) => x.products.includes(p.name)),
-    solutions: staticSolutions.filter((s) => x.solutions.includes(s.title)),
-    featured: true,
-    _status: 'published' as const,
-    createdAt: now,
-    updatedAt: now,
-  }
-}).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
 const staticPartners: Partner[] = demo.partners.map((p, i) => ({
   ...p,
   id: i + 1,
@@ -167,32 +147,6 @@ export const getSettings = cache(async (): Promise<SiteSetting> => {
   await connection()
   return (await payload()).findGlobal({ slug: 'site-settings' })
 })
-
-const relId = (r: number | { id: number }) => (typeof r === 'object' ? r.id : r)
-
-export const getInsights = cache(
-  async (opts: { product?: number; solution?: number; limit?: number } = {}): Promise<Insight[]> => {
-    if (isStatic) {
-      return staticInsights
-        .filter((x) => !opts.product || (x.products ?? []).some((r) => relId(r) === opts.product))
-        .filter((x) => !opts.solution || (x.solutions ?? []).some((r) => relId(r) === opts.solution))
-        .slice(0, opts.limit ?? 100)
-    }
-    await connection()
-    const and: object[] = [published]
-    if (opts.product) and.push({ products: { contains: opts.product } })
-    if (opts.solution) and.push({ solutions: { contains: opts.solution } })
-    const res = await (await payload()).find({
-      collection: 'insights',
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      where: { and } as any,
-      sort: '-publishedAt',
-      depth: 1,
-      limit: opts.limit ?? 100,
-    })
-    return res.docs
-  },
-)
 
 export const getPartners = cache(async (): Promise<Partner[]> => {
   if (isStatic) return staticPartners

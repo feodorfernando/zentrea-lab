@@ -69,7 +69,6 @@ export interface Config {
   collections: {
     solutions: Solution;
     products: Product;
-    insights: Insight;
     partners: Partner;
     media: Media;
     documents: Document;
@@ -84,7 +83,6 @@ export interface Config {
   collectionsSelect: {
     solutions: SolutionsSelect<false> | SolutionsSelect<true>;
     products: ProductsSelect<false> | ProductsSelect<true>;
-    insights: InsightsSelect<false> | InsightsSelect<true>;
     partners: PartnersSelect<false> | PartnersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     documents: DocumentsSelect<false> | DocumentsSelect<true>;
@@ -475,46 +473,6 @@ export interface Document {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "insights".
- */
-export interface Insight {
-  id: number;
-  title: string;
-  type: 'white-paper' | 'infographic' | 'report';
-  publishedAt: string;
-  /**
-   * e.g. "8 min read" or "2 pages"
-   */
-  readTime?: string | null;
-  summary: string;
-  cover?: (number | null) | Media;
-  /**
-   * The PDF or image visitors download.
-   */
-  file?: (number | null) | Document;
-  /**
-   * Optional: link to an external page instead of a file.
-   */
-  externalUrl?: string | null;
-  /**
-   * Show on these product pages.
-   */
-  products?: (number | Product)[] | null;
-  solutions?: (number | Solution)[] | null;
-  /**
-   * URL part. Leave blank to generate from the title.
-   */
-  slug?: string | null;
-  /**
-   * Show on the home page.
-   */
-  featured?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "partners".
  */
 export interface Partner {
@@ -608,10 +566,6 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'products';
         value: number | Product;
-      } | null)
-    | ({
-        relationTo: 'insights';
-        value: number | Insight;
       } | null)
     | ({
         relationTo: 'partners';
@@ -799,27 +753,6 @@ export interface ProductsSelect<T extends boolean = true> {
         metaTitle?: T;
         metaDescription?: T;
       };
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "insights_select".
- */
-export interface InsightsSelect<T extends boolean = true> {
-  title?: T;
-  type?: T;
-  publishedAt?: T;
-  readTime?: T;
-  summary?: T;
-  cover?: T;
-  file?: T;
-  externalUrl?: T;
-  products?: T;
-  solutions?: T;
-  slug?: T;
-  featured?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

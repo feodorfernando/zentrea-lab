@@ -4,6 +4,7 @@ import type { Metadata, Viewport } from 'next'
 import Footer from '@/components/Footer'
 import Nav from '@/components/Nav'
 import Providers from '@/components/Providers'
+import { getProducts } from '@/lib/cms'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
@@ -24,12 +25,13 @@ export const viewport: Viewport = {
   ],
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const products = (await getProducts()).map((p) => ({ name: p.name, slug: p.slug!, category: p.category ?? null, tagline: p.tagline ?? null }))
   return (
     <html lang="en" suppressHydrationWarning className={`${inter.variable} ${raleway.variable} ${GeistMono.variable}`}>
       <body>
         <Providers>
-          <Nav />
+          <Nav products={products} />
           <main>{children}</main>
           <Footer />
         </Providers>

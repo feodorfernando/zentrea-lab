@@ -2,18 +2,16 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import CTA from '@/components/CTA'
-import { InsightsBrowser } from '@/components/Insights'
 import Magnetic from '@/components/Magnetic'
 import Parallax from '@/components/Parallax'
 import { Benefits, Features, Overview, ProductSheet } from '@/components/ProductSections'
 import Reveal from '@/components/Reveal'
 import RichText from '@/components/RichText'
-import SectionHead from '@/components/SectionHead'
 import { Explore, exploreItems } from '@/components/Story'
 import SubNav from '@/components/SubNav'
 import Visual from '@/components/Visual'
 import WordReveal from '@/components/WordReveal'
-import { getInsights, getProduct, getProducts, getSolutions, productParams } from '@/lib/cms'
+import { getProduct, getProducts, getSolutions, productParams } from '@/lib/cms'
 
 export const generateStaticParams = productParams
 
@@ -29,7 +27,7 @@ export default async function ProductPage({ params }: Props) {
   const { slug } = await params
   const p = await getProduct(slug)
   if (!p) notFound()
-  const [solutions, products, insights] = await Promise.all([getSolutions(), getProducts(), getInsights({ product: p.id })])
+  const [solutions, products] = await Promise.all([getSolutions(), getProducts()])
   const gallery = (p.gallery ?? []).filter((g) => typeof g === 'object')
   const hasSheet = typeof p.productSheet?.file === 'object' && !!p.productSheet?.file?.url
 
@@ -38,7 +36,6 @@ export default async function ProductPage({ params }: Props) {
     p.features?.length && { id: 'features', label: 'Features' },
     p.benefits?.length && { id: 'benefits', label: 'Benefits' },
     hasSheet && { id: 'product-sheet', label: 'Product Sheet' },
-    insights.length && { id: 'insights', label: 'Insights' },
   ].filter(Boolean) as { id: string; label: string }[]
 
   const cta = (
@@ -94,18 +91,6 @@ export default async function ProductPage({ params }: Props) {
         </section>
       )}
       {p.content ? <section className="container-x max-w-3xl pb-16"><RichText data={p.content} /></section> : null}
-
-      {insights.length > 0 && (
-        <section id="insights" className="scroll-mt-28 bg-bg-soft py-24 sm:py-32">
-          <div className="container-x">
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <SectionHead eyebrow="Insights" title="White Papers. Infographics. *Reports.*" lead={`Research and guides from our experts on the problems ${p.name} solves.`} />
-              <Reveal className="mb-12"><Link href="/insights" className="btn-ghost">All insights <span aria-hidden>›</span></Link></Reveal>
-            </div>
-            <InsightsBrowser insights={insights} />
-          </div>
-        </section>
-      )}
 
       <div id="explore" className="scroll-mt-28">
         <Explore items={exploreItems(solutions, products, { kind: 'Product', id: p.id })} />

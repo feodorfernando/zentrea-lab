@@ -9,7 +9,6 @@ import { fileURLToPath } from 'url'
 
 import { ContactSubmissions } from './collections/ContactSubmissions'
 import { Documents } from './collections/Documents'
-import { Insights } from './collections/Insights'
 import { Partners } from './collections/Partners'
 import { Media } from './collections/Media'
 import { Products } from './collections/Products'
@@ -38,7 +37,7 @@ export default buildConfig({
     },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Solutions, Products, Insights, Partners, Media, Documents, ContactSubmissions, Users],
+  collections: [Solutions, Products, Partners, Media, Documents, ContactSubmissions, Users],
   globals: [SiteSettings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

@@ -20,8 +20,8 @@ export default function CTA({
           <Link href="/contact" className="btn bg-brand text-white hover:bg-white hover:text-navy">
             Contact our experts <span aria-hidden>›</span>
           </Link>
-          <Link href="/insights" className="btn border border-white/30 text-white hover:bg-white/10">
-            Explore insights
+          <Link href="/products" className="btn border border-white/30 text-white hover:bg-white/10">
+            Explore products
           </Link>
         </Reveal>
       </div>

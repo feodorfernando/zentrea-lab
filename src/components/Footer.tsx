@@ -33,7 +33,6 @@ export default async function Footer() {
           <ul className="space-y-2.5">
             <li><Link className="hover:text-white" href="/about">About Us</Link></li>
             <li><Link className="hover:text-white" href="/partners">Partners</Link></li>
-            <li><Link className="hover:text-white" href="/insights">Insights</Link></li>
             <li><Link className="hover:text-white" href="/contact">Contact Us</Link></li>
           </ul>
         </div>

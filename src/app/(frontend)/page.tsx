@@ -11,10 +11,8 @@ import SpotlightCard from '@/components/SpotlightCard'
 import TextFill from '@/components/TextFill'
 import Visual from '@/components/Visual'
 import WordReveal from '@/components/WordReveal'
-import { InsightsBrowser } from '@/components/Insights'
 import PartnerLogo from '@/components/PartnerLogo'
-import SectionHead from '@/components/SectionHead'
-import { getInsights, getPartners, getProducts, getSettings, getSolutions } from '@/lib/cms'
+import { getPartners, getProducts, getSettings, getSolutions } from '@/lib/cms'
 
 const capabilities = [
   'Data engineering', 'Lakehouse architecture', 'Real-time streaming', 'dbt & modelling', 'MLOps',
@@ -25,12 +23,11 @@ const capabilities = [
 const bento = ['lg:col-span-4 lg:row-span-2', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-3', 'lg:col-span-3', 'lg:col-span-2']
 
 export default async function Home() {
-  const [settings, featuredSolutions, allSolutions, featuredProducts, insights, partners] = await Promise.all([
+  const [settings, featuredSolutions, allSolutions, featuredProducts, partners] = await Promise.all([
     getSettings(),
     getSolutions({ featured: true }),
     getSolutions(),
     getProducts({ featured: true }),
-    getInsights({ limit: 3 }),
     getPartners(),
   ])
   const solutions = (featuredSolutions.length ? featuredSolutions : allSolutions).slice(0, 6)
@@ -182,17 +179,6 @@ export default async function Home() {
           )}
         </div>
       </section>
-
-      {/* LATEST INSIGHTS */}
-      {insights.length > 0 && (
-        <section className="container-x py-28 sm:py-36">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHead eyebrow="Latest insights" title="White Papers. Infographics. *Reports.*" />
-            <Reveal className="mb-12"><Link href="/insights" className="btn-ghost">All insights <span aria-hidden>›</span></Link></Reveal>
-          </div>
-          <InsightsBrowser insights={insights} showTabs={false} />
-        </section>
-      )}
 
       {/* PARTNERS */}
       {partners.length > 0 && (

@@ -302,57 +302,6 @@ export const products: DemoProduct[] = [
   },
 ]
 
-/* ---------- Insights: white papers, infographics, reports ---------- */
-export type DemoInsight = {
-  title: string
-  type: 'white-paper' | 'infographic' | 'report'
-  publishedAt: string
-  readTime: string
-  summary: string
-  products: string[] // product names
-  solutions: string[] // solution titles
-  points: string[] // used to generate the sample file
-}
-
-export const insights: DemoInsight[] = [
-  {
-    title: 'From Data Silos to a Single Source of Truth', type: 'white-paper', publishedAt: '2026-11-18', readTime: '12 min read',
-    summary: 'A practical roadmap for consolidating fragmented data into a governed lakehouse without disrupting the business.',
-    products: ['Zenovant Flow'], solutions: ['Data Engineering', 'Cloud Data Platforms'],
-    points: ['Why data silos persist', 'The lakehouse reference architecture', 'A phased migration plan', 'Governance from day one', 'Measuring success'],
-  },
-  {
-    title: 'Putting Generative AI to Work, Safely', type: 'white-paper', publishedAt: '2026-10-28', readTime: '10 min read',
-    summary: 'How regulated organisations can deploy AI assistants grounded in their own data, with guardrails, audit trails and human oversight.',
-    products: ['Zenovant Insight'], solutions: ['AI & Machine Learning', 'Data Governance'],
-    points: ['Choosing the right use cases', 'Grounding AI in your own data', 'Guardrails and human review', 'Monitoring and auditability', 'A 90-day adoption plan'],
-  },
-  {
-    title: 'The Modern Data Stack at a Glance', type: 'infographic', publishedAt: '2026-11-05', readTime: '1 page',
-    summary: 'One visual map of the modern data platform: ingestion, storage, transformation, governance, analytics and AI.',
-    products: ['Zenovant Flow'], solutions: ['Data Engineering'],
-    points: ['Ingest', 'Store', 'Transform', 'Govern', 'Analyse', 'Activate'],
-  },
-  {
-    title: '7 Signs Your Analytics Needs a Semantic Layer', type: 'infographic', publishedAt: '2026-09-22', readTime: '1 page',
-    summary: 'Conflicting KPIs, slow reports and dashboard sprawl: a quick visual checklist for analytics leaders.',
-    products: ['Zenovant Insight'], solutions: ['Analytics & BI'],
-    points: ['Meetings start with “whose numbers are right?”', 'The same KPI is calculated five ways', 'Reports take days to build', 'Hundreds of dashboards, few trusted', 'Analysts are a bottleneck', 'Definitions live in spreadsheets', 'Nobody can explain a number’s source'],
-  },
-  {
-    title: 'State of Data Readiness 2026', type: 'report', publishedAt: '2026-12-02', readTime: '24 pages',
-    summary: 'How organisations are preparing their data for AI: maturity levels, common blockers and the practices of leaders.',
-    products: ['Zenovant Flow', 'Zenovant Insight'], solutions: ['AI & Machine Learning', 'Data Governance'],
-    points: ['Executive summary', 'Data maturity model', 'Top blockers to AI adoption', 'What leaders do differently', 'Recommendations'],
-  },
-  {
-    title: 'Cloud Data Platform Cost Benchmark', type: 'report', publishedAt: '2026-08-14', readTime: '18 pages',
-    summary: 'Where cloud data budgets really go, and the optimisation practices that cut spend without slowing teams down.',
-    products: ['Zenovant Flow'], solutions: ['Cloud Data Platforms'],
-    points: ['Methodology', 'Where the money goes', 'Common sources of waste', 'FinOps practices that work', 'Recommendations'],
-  },
-]
-
 /* ---------- Partners ---------- */
 export const partners: {
   name: string

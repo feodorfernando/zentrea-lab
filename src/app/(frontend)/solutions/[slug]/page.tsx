@@ -2,9 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import CTA from '@/components/CTA'
-import { InsightsBrowser } from '@/components/Insights'
 import Magnetic from '@/components/Magnetic'
-import SectionHead from '@/components/SectionHead'
 import SubNav from '@/components/SubNav'
 import Parallax from '@/components/Parallax'
 import Reveal from '@/components/Reveal'
@@ -12,7 +10,7 @@ import RichText from '@/components/RichText'
 import { Explore, exploreItems, StorySections } from '@/components/Story'
 import Visual from '@/components/Visual'
 import WordReveal from '@/components/WordReveal'
-import { getInsights, getProducts, getSolution, getSolutions, solutionParams } from '@/lib/cms'
+import { getProducts, getSolution, getSolutions, solutionParams } from '@/lib/cms'
 
 export const generateStaticParams = solutionParams
 
@@ -28,13 +26,12 @@ export default async function SolutionPage({ params }: Props) {
   const { slug } = await params
   const s = await getSolution(slug)
   if (!s) notFound()
-  const [solutions, products, insights] = await Promise.all([getSolutions(), getProducts(), getInsights({ solution: s.id })])
+  const [solutions, products] = await Promise.all([getSolutions(), getProducts()])
   const sections = [
     (s.challenge?.intro || s.challenge?.points?.length) && { id: 'challenge', label: 'The Challenge' },
     (s.approach?.intro || s.approach?.steps?.length) && { id: 'solution', label: 'The Solution' },
     s.features?.length && { id: 'features', label: 'Capabilities' },
     s.benefits?.length && { id: 'benefits', label: 'The Benefits' },
-    insights.length && { id: 'insights', label: 'Insights' },
   ].filter(Boolean) as { id: string; label: string }[]
   const cta = <Link href="/contact" className="btn-primary">Talk to an expert <span aria-hidden>›</span></Link>
 
@@ -62,14 +59,6 @@ export default async function SolutionPage({ params }: Props) {
       <SubNav title={s.title} sections={sections} action={cta} />
       <StorySections doc={s} />
       {s.content ? <section className="container-x max-w-3xl py-16"><RichText data={s.content} /></section> : null}
-      {insights.length > 0 && (
-        <section id="insights" className="scroll-mt-28 bg-bg-soft py-24 sm:py-32">
-          <div className="container-x">
-            <SectionHead eyebrow="Insights" title="White Papers. Infographics. *Reports.*" />
-            <InsightsBrowser insights={insights} />
-          </div>
-        </section>
-      )}
       <Explore items={exploreItems(solutions, products, { kind: 'Solution', id: s.id })} />
       <CTA />
     </>
